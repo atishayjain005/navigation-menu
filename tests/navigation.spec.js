@@ -59,8 +59,9 @@ for (const width of [320, 768, 1280]) {
     await page.getByRole('link', {name:'Updates', exact:true}).click();
     await expect(page.locator('#updates')).toBeFocused();
     if (width === 320) {
+      await page.goto('/');
       await page.getByRole('button', {name:'Open navigation'}).click();
-      await page.screenshot({path:'test-results/mobile.png',fullPage:true});
+      await page.screenshot({path:'test-results/mobile.png',fullPage:false});
     }
   });
 }
