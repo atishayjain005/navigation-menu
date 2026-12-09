@@ -12,14 +12,15 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="topbar">
         <div class="topbar-left">
-            <i class="logo fas fa-igloo"></i>
+            <i aria-hidden="true" class="logo fas fa-igloo"></i>
             <h1>Igloo</h1>
         </div>
         <div class="topbar-center">
             <div class="topbar-search">
-                <i class="search-icon fas fa-search"></i>
+                <i aria-hidden="true" class="search-icon fas fa-search"></i>
                 <input type="text" placeholder="Search..." aria-label="Search">
             </div>
         </div>
@@ -34,31 +35,16 @@
     <nav class="menu" id="navigation" aria-label="Main navigation" inert>
         <div class="menu-top">
             <div class="menu-search">
-                <i class="search-icon fas fa-search"></i>
+                <i aria-hidden="true" class="search-icon fas fa-search"></i>
                 <input type="text" placeholder="Search" aria-label="Search navigation">
             </div>
         </div>
         <div class="menu-center">
-            <div class="menu-item">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
-            </div>
-            <div class="menu-item">
-                <i class="fas fa-paper-plane"></i>
-                <span>Pages</span>
-            </div>
-            <div class="menu-item">
-                <i class="fas fa-user-friends"></i>
-                <span>Groups</span>
-            </div>
-            <div class="menu-item">
-                <i class="fas fa-users"></i>
-                <span>People</span>
-            </div>
-            <div class="menu-item">
-                <i class="fas fa-bullhorn"></i>
-                <span>Updates</span>
-            </div>
+            <a class="menu-item" href="#home"><i aria-hidden="true" class="fas fa-home"></i><span>Home</span></a>
+            <a class="menu-item" href="#pages"><i aria-hidden="true" class="fas fa-paper-plane"></i><span>Pages</span></a>
+            <a class="menu-item" href="#groups"><i aria-hidden="true" class="fas fa-user-friends"></i><span>Groups</span></a>
+            <a class="menu-item" href="#people"><i aria-hidden="true" class="fas fa-users"></i><span>People</span></a>
+            <a class="menu-item" href="#updates"><i aria-hidden="true" class="fas fa-bullhorn"></i><span>Updates</span></a>
         </div>
         <div class="menu-bottom">
             <div class="menu-bottom-user">
@@ -66,9 +52,10 @@
                     alt="">
                 <span>John Doe</span>
             </div>
-            <i class="far fa-question-circle"></i>
+            <i aria-hidden="true" class="far fa-question-circle"></i>
         </div>
     </nav>
+<main id="main" tabindex="-1"><h2>Navigation demo</h2><p>A small, keyboard-accessible menu experiment.</p><section id="home" tabindex="-1"><h2>Home</h2><p>Try the menu button, then choose a destination. This page demonstrates navigation interactions only.</p></section><section id="pages" tabindex="-1"><h2>Pages</h2><p>Page links can lead to documents or other areas of a site. This demo keeps its destinations on one page.</p></section><section id="groups" tabindex="-1"><h2>Groups</h2><p>A sample destination for group navigation. No groups or memberships are stored.</p></section><section id="people" tabindex="-1"><h2>People</h2><p>A sample destination for a people directory. This demo has no accounts or personal profiles.</p></section><section id="updates" tabindex="-1"><h2>Updates</h2><p>A sample destination for updates. There is no live feed or notification service connected.</p></section></main>
     <script src="app.js"></script>
 </body>
 </html>

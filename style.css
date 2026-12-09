@@ -192,3 +192,13 @@ h1 {
 :focus-visible { outline: 3px solid #087fdf; outline-offset: 4px; }
 .menu:not(.active) { visibility: hidden; }
 .menu.active { visibility: visible; }
+
+body { overflow: auto; background: #f4f5f7; font-family: system-ui, sans-serif; }
+main { max-width: 60rem; padding: 2rem; margin: auto; }
+main, main * { color: #17212b; }
+main p { line-height: 1.6; margin-top: .75rem; }
+section { margin-top: 2rem; padding: 1.5rem; background: white; border: 1px solid #d2d8df; border-radius: .5rem; scroll-margin-top: 1rem; }
+.menu-item { display: block; text-decoration: none; padding: .5rem; }
+.menu-item:hover { background: #303030; }
+.skip-link { position: absolute; left: 1rem; top: -6rem; padding: .75rem; background: white; color: black; z-index: 5; }
+.skip-link:focus { top: .5rem; }

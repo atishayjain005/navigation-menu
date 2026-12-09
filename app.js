@@ -19,3 +19,12 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
 });
+
+menu.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href^='#']");
+  if (!link) return;
+  const destination = document.getElementById(link.hash.slice(1));
+  if (!destination) return;
+  setOpen(false);
+  destination.focus();
+});
