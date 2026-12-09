@@ -5,57 +5,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
-        integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w=="
-        crossorigin="anonymous" />
-    <title>Menu Design</title>
+    <title>Igloo — Navigation demo</title>
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="topbar">
         <div class="topbar-left">
-            <i aria-hidden="true" class="logo fas fa-igloo"></i>
+
             <h1>Igloo</h1>
         </div>
         <div class="topbar-center">
             <div class="topbar-search">
-                <i aria-hidden="true" class="search-icon fas fa-search"></i>
-                <input type="text" placeholder="Filter navigation..." aria-label="Search">
+
+                <input disabled type="text" placeholder="Filter navigation..." aria-label="Search">
             </div>
         </div>
         <div class="topbar-right">
-            <button class="line-container" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+            <button class="line-container" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation" hidden>
                 <div class="line line-1"></div>
                 <div class="line line-2"></div>
                 <div class="line line-3"></div>
             </button>
         </div>
     </div>
-    <nav class="menu" id="navigation" aria-label="Main navigation" inert>
+    <nav class="menu" id="navigation" aria-label="Main navigation">
         <div class="menu-top">
             <div class="menu-search">
-                <i aria-hidden="true" class="search-icon fas fa-search"></i>
-                <input type="text" placeholder="Filter navigation..." aria-label="Search navigation">
+
+                <input disabled type="text" placeholder="Filter navigation..." aria-label="Search navigation">
             </div>
         </div>
         <p class="filter-status" role="status" aria-live="polite"></p>
         <div class="menu-center">
-            <a class="menu-item" href="#home"><i aria-hidden="true" class="fas fa-home"></i><span>Home</span></a>
-            <a class="menu-item" href="#pages"><i aria-hidden="true" class="fas fa-paper-plane"></i><span>Pages</span></a>
-            <a class="menu-item" href="#groups"><i aria-hidden="true" class="fas fa-user-friends"></i><span>Groups</span></a>
-            <a class="menu-item" href="#people"><i aria-hidden="true" class="fas fa-users"></i><span>People</span></a>
-            <a class="menu-item" href="#updates"><i aria-hidden="true" class="fas fa-bullhorn"></i><span>Updates</span></a>
+            <a class="menu-item" href="#home"><span>Home</span></a>
+            <a class="menu-item" href="#pages"><span>Pages</span></a>
+            <a class="menu-item" href="#groups"><span>Groups</span></a>
+            <a class="menu-item" href="#people"><span>People</span></a>
+            <a class="menu-item" href="#updates"><span>Updates</span></a>
         </div>
-        <div class="menu-bottom">
-            <div class="menu-bottom-user">
-                <img src="https://images.pexels.com/photos/5944321/pexels-photo-5944321.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500"
-                    alt="">
-                <span>John Doe</span>
-            </div>
-            <i aria-hidden="true" class="far fa-question-circle"></i>
-        </div>
+        <div class="menu-bottom"><p>Local navigation demo<br>No account connected</p></div>
     </nav>
+<noscript><p class="no-script">JavaScript is off. All navigation links remain available below the header.</p></noscript>
 <main id="main" tabindex="-1"><h2>Navigation demo</h2><p>A small, keyboard-accessible menu experiment.</p><section id="home" tabindex="-1"><h2>Home</h2><p>Try the menu button, then choose a destination. This page demonstrates navigation interactions only.</p></section><section id="pages" tabindex="-1"><h2>Pages</h2><p>Page links can lead to documents or other areas of a site. This demo keeps its destinations on one page.</p></section><section id="groups" tabindex="-1"><h2>Groups</h2><p>A sample destination for group navigation. No groups or memberships are stored.</p></section><section id="people" tabindex="-1"><h2>People</h2><p>A sample destination for a people directory. This demo has no accounts or personal profiles.</p></section><section id="updates" tabindex="-1"><h2>Updates</h2><p>A sample destination for updates. There is no live feed or notification service connected.</p></section></main>
     <script src="app.js"></script>
 </body>

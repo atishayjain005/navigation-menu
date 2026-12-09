@@ -1,6 +1,11 @@
 const toggle = document.querySelector(".line-container");
 const menu = document.querySelector(".menu");
 
+document.documentElement.classList.add("js");
+toggle.hidden = false;
+menu.inert = true;
+document.querySelectorAll("input").forEach((input) => { input.disabled = false; });
+
 function setOpen(open) {
   toggle.classList.toggle("active", open);
   menu.classList.toggle("active", open);

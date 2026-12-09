@@ -47,3 +47,35 @@ test('search filters locally, synchronizes fields, and recovers from empty resul
   await expect(page.getByRole('status')).toHaveText('5 destinations');
   await expect(menuSearch).toBeFocused();
 });
+
+for (const width of [320, 768, 1280]) {
+  test(`responsive navigation at ${width}px without third-party assets`, async ({ page }) => {
+    await page.setViewportSize({width, height:480});
+    await page.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4178') ? route.continue() : route.abort());
+    await page.goto('/');
+    await page.getByRole('button', {name:'Open navigation'}).click();
+    await expect(page.getByRole('navigation')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    await page.getByRole('link', {name:'Updates', exact:true}).click();
+    await expect(page.locator('#updates')).toBeFocused();
+    if (width === 320) {
+      await page.getByRole('button', {name:'Open navigation'}).click();
+      await page.screenshot({path:'test-results/mobile.png',fullPage:true});
+    }
+  });
+}
+test('navigation works without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({javaScriptEnabled:false, viewport:{width:320,height:640}});
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4178/');
+  await expect(page.getByRole('button', {name:'Open navigation'})).toBeHidden();
+  await page.getByRole('link', {name:'People', exact:true}).click();
+  await expect(page).toHaveURL(/#people$/);
+  await context.close();
+});
+test('reduced motion disables menu transitions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', {name:'Open navigation'}).click();
+  expect(await page.locator('.menu').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+});
