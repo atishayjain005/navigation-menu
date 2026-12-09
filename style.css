@@ -202,3 +202,6 @@ section { margin-top: 2rem; padding: 1.5rem; background: white; border: 1px soli
 .menu-item:hover { background: #303030; }
 .skip-link { position: absolute; left: 1rem; top: -6rem; padding: .75rem; background: white; color: black; z-index: 5; }
 .skip-link:focus { top: .5rem; }
+
+.menu-item[hidden] { display: none; }
+.filter-status { font-size: .875rem; line-height: 1.5; margin-top: 1rem; }

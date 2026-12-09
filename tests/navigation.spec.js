@@ -30,3 +30,20 @@ test('menu destinations close the panel and receive focus', async ({ page }) => 
     await expect(page.getByRole('navigation')).toBeHidden();
   }
 });
+
+test('search filters locally, synchronizes fields, and recovers from empty results', async ({ page }) => {
+  await page.goto('/');
+  const topSearch = page.getByRole('textbox', {name:'Search', exact:true});
+  await topSearch.fill('  pEo  ');
+  await expect(page.getByRole('link', {name:'People',exact:true})).toBeVisible();
+  await expect(page.getByRole('link', {name:'Home',exact:true})).toBeHidden();
+  const menuSearch = page.getByRole('textbox', {name:'Search navigation'});
+  await expect(menuSearch).toHaveValue('  pEo  ');
+  await menuSearch.fill('<img src=x onerror=alert(1)>');
+  await expect(page.getByRole('status')).toContainText('No matching destinations');
+  await expect(topSearch).toHaveValue('<img src=x onerror=alert(1)>');
+  await menuSearch.fill('');
+  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(5);
+  await expect(page.getByRole('status')).toHaveText('5 destinations');
+  await expect(menuSearch).toBeFocused();
+});

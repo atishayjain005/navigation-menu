@@ -17,7 +17,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 document.addEventListener("click", (event) => {
-  if (!menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+  if (!menu.contains(event.target) && !toggle.contains(event.target) && !event.target.matches(".topbar-search input")) setOpen(false);
 });
 
 menu.addEventListener("click", (event) => {
@@ -27,4 +27,21 @@ menu.addEventListener("click", (event) => {
   if (!destination) return;
   setOpen(false);
   destination.focus();
+});
+
+const searchInputs = [...document.querySelectorAll(".topbar-search input, .menu-search input")];
+const links = [...menu.querySelectorAll(".menu-item")];
+const filterStatus = menu.querySelector(".filter-status");
+searchInputs.forEach((input) => {
+  input.addEventListener("input", () => {
+    searchInputs.forEach((other) => { other.value = input.value; });
+    const query = input.value.trim().toLowerCase();
+    let matches = 0;
+    links.forEach((link) => {
+      link.hidden = !link.textContent.toLowerCase().includes(query);
+      if (!link.hidden) matches += 1;
+    });
+    filterStatus.textContent = matches === 0 ? "No matching destinations. Clear the search to see all links." : `${matches} destinations`;
+    setOpen(true);
+  });
 });
