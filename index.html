@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="en">
 
 <head>
@@ -19,22 +20,22 @@
         <div class="topbar-center">
             <div class="topbar-search">
                 <i class="search-icon fas fa-search"></i>
-                <input type="text" placeholder="Search...">
+                <input type="text" placeholder="Search..." aria-label="Search">
             </div>
         </div>
         <div class="topbar-right">
-            <div class="line-container">
+            <button class="line-container" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
                 <div class="line line-1"></div>
                 <div class="line line-2"></div>
                 <div class="line line-3"></div>
-            </div>
+            </button>
         </div>
     </div>
-    <div class="menu">
+    <nav class="menu" id="navigation" aria-label="Main navigation" inert>
         <div class="menu-top">
             <div class="menu-search">
                 <i class="search-icon fas fa-search"></i>
-                <input type="text" placeholder="Search">
+                <input type="text" placeholder="Search" aria-label="Search navigation">
             </div>
         </div>
         <div class="menu-center">
@@ -67,7 +68,7 @@
             </div>
             <i class="far fa-question-circle"></i>
         </div>
-    </div>
+    </nav>
     <script src="app.js"></script>
 </body>
 </html>
