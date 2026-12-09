@@ -1,0 +1,1 @@
+{"name":"navigation-menu","private":true,"scripts":{"check":"node --check app.js","test":"playwright test"},"devDependencies":{"@playwright/test":"1.56.1"}}
